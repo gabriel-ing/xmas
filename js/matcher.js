@@ -3,8 +3,10 @@ export function normalizeAnswer(value) {
     .toLowerCase()
     .trim()
     .replace(/^(a|an|the)\s+/i, '')
+    .replace(/[-–—/]+/g, ' ')
     .replace(/[^a-z0-9\s]/g, '')
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function isTextAnswerCorrect(input, acceptedAnswers = []) {
