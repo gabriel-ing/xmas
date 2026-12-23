@@ -62,9 +62,9 @@ export const ROUNDS = [
     shortLabel: 'Round 2',
     title: 'North Pole Puzzles',
     icon: '🧩',
-    timeLimitMs: 1 * 60 * 1000,
+    timeLimitMs: 2 * 60 * 1000,
     intro:
-      'Four tougher logic, emoji, and word puzzles. 1 minute for the round — flip back and forth freely, typos forgiven!',
+      'Four tougher logic, emoji, and word puzzles. 2 minutes for the round — flip back and forth freely, typos forgiven!',
     questions: [
       {
         id: 'p1',

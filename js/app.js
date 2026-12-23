@@ -110,14 +110,6 @@ function confirmAndRestart() {
   render();
 }
 
-function toggleSound() {
-  state.soundEnabled = !state.soundEnabled;
-  audio.setEnabled(state.soundEnabled);
-  if (state.soundEnabled) audio.tap();
-  persist();
-  renderHud();
-}
-
 function renderHud() {
   const showHud = state.screen !== 'title' && state.screen !== 'origami-play';
   hudEl.classList.toggle('hidden', !showHud);
@@ -155,16 +147,10 @@ function renderHud() {
       <button type="button" id="hud-restart-btn" class="icon-pill" aria-label="Start over" title="Start over">
         ↺
       </button>
-      <button type="button" id="sound-toggle" class="icon-pill" aria-label="${
-        state.soundEnabled ? 'Mute sound' : 'Unmute sound'
-      }" title="Toggle sound">
-        ${state.soundEnabled ? '🔊' : '🔇'}
-      </button>
     </div>
   `;
 
   document.getElementById('hud-restart-btn')?.addEventListener('click', confirmAndRestart);
-  document.getElementById('sound-toggle')?.addEventListener('click', toggleSound);
 }
 
 function render() {
@@ -226,7 +212,7 @@ function renderTitle() {
           <div class="mini-channel">
             <span class="mini-channel-icon">🧩</span>
             <span class="mini-channel-label">Puzzles</span>
-            <span class="mini-channel-sub">4 Qs · 1:00</span>
+            <span class="mini-channel-sub">4 Qs · 2:00</span>
           </div>
           <div class="mini-channel">
             <span class="mini-channel-icon">🎁</span>
@@ -251,16 +237,13 @@ function renderTitle() {
           <span>${hasProgress ? 'Continue Game' : 'Start Challenge'}</span>
         </button>
 
-        <div class="btn-row" style="justify-content:center; align-items:center;">
-          <button type="button" id="title-sound-btn" class="text-link-btn">
-            ${state.soundEnabled ? '🔊 Sound On' : '🔇 Sound Off'}
-          </button>
-          ${
-            hasProgress
-              ? `<button type="button" id="reset-btn" class="text-link-btn">Start Fresh</button>`
-              : ''
-          }
-        </div>
+        ${
+          hasProgress
+            ? `<div class="btn-row" style="justify-content:center; align-items:center;">
+          <button type="button" id="reset-btn" class="text-link-btn">Start Fresh</button>
+        </div>`
+            : ''
+        }
       </div>
     </section>
   `;
@@ -295,11 +278,6 @@ function renderTitle() {
     }
     persist();
     render();
-  });
-
-  document.getElementById('title-sound-btn').addEventListener('click', () => {
-    toggleSound();
-    renderTitle();
   });
 
   document.getElementById('reset-btn')?.addEventListener('click', () => {

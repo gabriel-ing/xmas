@@ -69,9 +69,9 @@ describe('timer', () => {
     assert.equal(formatTime(-5000), '0:00');
   });
 
-  it('sets Round 1 to 2 minutes, Round 2 to 1 minute, and origami limit to 3 minutes', () => {
+  it('sets Round 1 to 2 minutes, Round 2 to 2 minutes, and origami limit to 3 minutes', () => {
     assert.equal(ROUNDS[0].timeLimitMs, 120000);
-    assert.equal(ROUNDS[1].timeLimitMs, 60000);
+    assert.equal(ROUNDS[1].timeLimitMs, 120000);
     assert.equal(ROUND_TIME_LIMIT_MS, 300000);
     assert.equal(ORIGAMI_TIME_LIMIT_MS, 180000);
   });
