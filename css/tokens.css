@@ -1,0 +1,67 @@
+:root {
+  /* Wii-Era North Pole Palette */
+  --sky-top: #e8f6ff;
+  --sky-mid: #b2dcfa;
+  --sky-bottom: #63b2f0;
+  --aurora-cyan: #7cf0ff;
+
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-soft: #eef7ff;
+  --border-silver: #bfdcf2;
+  --border-glow: rgba(255, 255, 255, 0.95);
+
+  --wii-cyan-light: #67ddff;
+  --wii-cyan: #00a9ef;
+  --wii-cyan-dark: #007ec4;
+  --wii-blue-deep: #153459;
+  --wii-text: #163357;
+  --wii-text-muted: #4b6d92;
+
+  --gold-light: #ffe27a;
+  --gold: #f5b400;
+  --gold-dark: #c98600;
+
+  --success-light: #6ce8ad;
+  --success: #1fb36f;
+  --success-dark: #158751;
+
+  --danger-light: #ff99a4;
+  --danger: #e25566;
+  --danger-dark: #b93647;
+
+  --amber-light: #ffd07a;
+  --amber: #f29d18;
+  --amber-dark: #c47400;
+
+  /* Typography */
+  --font-rounded: 'Nunito', ui-rounded, 'SF Pro Rounded',
+    'Hiragino Maru Gothic ProN', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-card: 26px;
+  --radius-channel: 22px;
+  --radius-input: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card:
+    0 18px 40px rgba(20, 76, 134, 0.16),
+    0 4px 10px rgba(20, 76, 134, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  --shadow-button:
+    0 8px 18px rgba(0, 126, 196, 0.28),
+    0 2px 0 rgba(0, 88, 145, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+  --shadow-button-soft:
+    0 6px 14px rgba(24, 78, 135, 0.12),
+    0 2px 0 rgba(162, 199, 229, 0.6),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98);
+  --shadow-pressed:
+    0 2px 6px rgba(0, 100, 160, 0.2),
+    inset 0 2px 4px rgba(0, 60, 100, 0.18);
+
+  /* Motion */
+  --ease-wii: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

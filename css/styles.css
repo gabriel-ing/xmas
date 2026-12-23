@@ -1,0 +1,1079 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-rounded);
+  color: var(--wii-text);
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 52%,
+    var(--sky-bottom) 100%
+  );
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+/* Backdrop & Snow */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.42;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.aurora-a {
+  width: 68vmax;
+  height: 30vmax;
+  top: -10vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, var(--aurora-cyan) 0%, transparent 72%);
+}
+
+.aurora-b {
+  width: 60vmax;
+  height: 26vmax;
+  top: 4vmax;
+  right: -18vmax;
+  background: radial-gradient(circle, #d6f9ff 0%, transparent 70%);
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4vw, 2vh, 0) scale(1.08);
+  }
+}
+
+#snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(120px, 24vh, 230px);
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell.workshop-mode {
+  max-width: 960px;
+  height: 100dvh;
+  overflow: hidden;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.screen-host {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.app-shell.workshop-mode .screen-host {
+  justify-content: stretch;
+  min-height: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* HUD */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--border-glow);
+  box-shadow: 0 8px 20px rgba(21, 78, 134, 0.12);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.round-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #eff8ff 0%, #d5ecfc 100%);
+  border: 1.5px solid var(--border-silver);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--wii-blue-deep);
+  letter-spacing: 0.01em;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #fff5c4 0%, #ffe17a 100%);
+  border: 1.5px solid #f0b800;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #6b4600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.score-pill.bump {
+  animation: score-bump 0.45s var(--ease-pop);
+}
+
+@keyframes score-bump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.icon-pill {
+  appearance: none;
+  border: 1.5px solid var(--border-silver);
+  background: linear-gradient(180deg, #ffffff 0%, #e4f3fe 100%);
+  color: var(--wii-blue-deep);
+  border-radius: var(--radius-pill);
+  min-width: 40px;
+  height: 36px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(21, 78, 134, 0.1), inset 0 1px 0 #fff;
+  transition: transform 0.14s var(--ease-wii), box-shadow 0.14s ease;
+}
+
+.icon-pill:active {
+  transform: scale(0.95);
+}
+
+/* Glossy Wii Card */
+.wii-card {
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2.5px solid var(--border-glow);
+  border-radius: var(--radius-card);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  animation: card-in 0.36s var(--ease-wii);
+}
+
+.wii-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 54px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Title Screen */
+.title-card {
+  text-align: center;
+  padding: 28px 22px 24px;
+}
+
+.logo-orb {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 4px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #98e9ff 0%, #1db5f5 52%, #0082ca 100%);
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 12px 26px rgba(0, 122, 194, 0.3),
+    inset 0 4px 10px rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  animation: float-bob 4s ease-in-out infinite;
+}
+
+.logo-orb::after {
+  content: '';
+  position: absolute;
+  top: -12%;
+  left: -12%;
+  right: -12%;
+  height: 52%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.title-kicker {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: #e1f2ff;
+  border: 1.5px solid var(--border-silver);
+  color: var(--wii-cyan-dark);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 6vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--wii-blue-deep);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 4.8vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--wii-blue-deep);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: var(--wii-text-muted);
+  font-weight: 600;
+}
+
+.round-preview-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mini-channel {
+  background: linear-gradient(180deg, #f8fcff 0%, #e1f1fd 100%);
+  border: 1.5px solid var(--border-silver);
+  border-radius: 16px;
+  padding: 10px 6px;
+  text-align: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.mini-channel-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.mini-channel-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--wii-blue-deep);
+}
+
+.mini-channel-sub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--wii-text-muted);
+}
+
+/* Form Input */
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--wii-text-muted);
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.wii-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: var(--radius-input);
+  border: 2px solid var(--border-silver);
+  background: rgba(255, 255, 255, 0.96);
+  font-family: inherit;
+  font-size: 1.05rem; /* >= 16px prevents iOS zoom */
+  font-weight: 700;
+  color: var(--wii-blue-deep);
+  box-shadow: inset 0 2px 5px rgba(20, 74, 130, 0.08);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.wii-input:focus {
+  outline: none;
+  border-color: var(--wii-cyan);
+  box-shadow:
+    0 0 0 4px rgba(0, 169, 239, 0.2),
+    inset 0 2px 4px rgba(20, 74, 130, 0.06);
+}
+
+.wii-input:disabled {
+  background: #edf5fc;
+  color: var(--wii-text-muted);
+}
+
+/* Glossy Wii Pill Buttons */
+.wii-btn {
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  font-family: inherit;
+  font-size: 1.04rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.12s var(--ease-wii),
+    box-shadow 0.14s ease,
+    filter 0.14s ease;
+}
+
+.wii-btn::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6%;
+  right: 6%;
+  height: 46%;
+  border-radius: 999px 999px 50% 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+.wii-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+.wii-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-pressed);
+}
+
+.wii-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wii-btn-primary {
+  background: linear-gradient(
+    180deg,
+    var(--wii-cyan-light) 0%,
+    var(--wii-cyan) 54%,
+    var(--wii-cyan-dark) 100%
+  );
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 56, 98, 0.35);
+  box-shadow: var(--shadow-button);
+}
+
+.wii-btn-soft {
+  background: linear-gradient(180deg, #ffffff 0%, #e1f1fd 100%);
+  color: var(--wii-blue-deep);
+  border-color: var(--border-silver);
+  box-shadow: var(--shadow-button-soft);
+}
+
+.wii-btn-success {
+  background: linear-gradient(
+    180deg,
+    var(--success-light) 0%,
+    var(--success) 54%,
+    var(--success-dark) 100%
+  );
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(7, 74, 42, 0.35);
+  box-shadow:
+    0 8px 18px rgba(31, 179, 111, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.text-link-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--wii-text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link-btn:hover {
+  color: var(--wii-blue-deep);
+}
+
+/* Progress dots */
+.progress-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #cde4f7;
+  border: 1.5px solid #a9cbe8;
+  transition: all 0.22s var(--ease-wii);
+}
+
+.dot.current {
+  width: 24px;
+  background: var(--wii-cyan);
+  border-color: var(--wii-cyan-dark);
+}
+
+.dot.correct {
+  background: var(--success);
+  border-color: var(--success-dark);
+}
+
+.dot.wrong {
+  background: var(--danger);
+  border-color: var(--danger-dark);
+}
+
+/* Quiz Prompt */
+.question-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--wii-cyan-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.points-tag {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: #fff5c4;
+  border: 1.5px solid #f0b800;
+  color: #6b4600;
+  font-size: 0.78rem;
+}
+
+.prompt-text {
+  margin: 0;
+  font-size: clamp(1.16rem, 4.4vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--wii-blue-deep);
+}
+
+.puzzle-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f3faff 0%, #e1f1fd 100%);
+  border: 1.5px solid var(--border-silver);
+  font-size: clamp(1.6rem, 7vw, 2.3rem);
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.puzzle-visual svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.puzzle-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Multiple Choice Grid */
+.choices-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.choice-btn {
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--border-silver);
+  background: linear-gradient(180deg, #ffffff 0%, #e7f4fe 100%);
+  color: var(--wii-blue-deep);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-button-soft);
+  transition: transform 0.12s var(--ease-wii), border-color 0.15s ease;
+}
+
+.choice-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #d8eeff;
+  color: var(--wii-cyan-dark);
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-btn.is-correct {
+  background: linear-gradient(180deg, #e7fbf1 0%, #bdf2d7 100%);
+  border-color: var(--success);
+  color: #0e5936;
+}
+
+.choice-btn.is-correct .choice-letter {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.choice-btn.is-wrong {
+  background: linear-gradient(180deg, #ffeff1 0%, #ffd2d8 100%);
+  border-color: var(--danger);
+  color: #7d1e2b;
+}
+
+.choice-btn.is-wrong .choice-letter {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* Feedback Banner */
+.feedback {
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  font-size: 0.96rem;
+  line-height: 1.42;
+  animation: card-in 0.25s var(--ease-wii);
+}
+
+.feedback.correct {
+  background: #e9fbf2;
+  border-color: #7ce0af;
+  color: #115836;
+}
+
+.feedback.wrong {
+  background: #fff0f2;
+  border-color: #f4a4b0;
+  color: #7c202c;
+}
+
+.feedback-title {
+  font-weight: 900;
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+}
+
+.feedback p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.single-try-note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--wii-text-muted);
+}
+
+/* Origami Select Channel Grid */
+.origami-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.channel-card {
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: var(--radius-channel);
+  border: 2.5px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #e5f3fe 100%);
+  box-shadow:
+    0 10px 22px rgba(20, 76, 134, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.14s var(--ease-wii), box-shadow 0.14s ease;
+}
+
+.channel-card:active {
+  transform: scale(0.97);
+}
+
+.channel-card-icon {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 12px rgba(20, 76, 134, 0.14);
+}
+
+.channel-card-icon.easy {
+  background: linear-gradient(180deg, #9af2c8 0%, #24be77 100%);
+}
+
+.channel-card-icon.medium {
+  background: linear-gradient(180deg, #90e2ff 0%, #0ea5e9 100%);
+}
+
+.channel-card-icon.hard {
+  background: linear-gradient(180deg, #ffe285 0%, #f59e0b 100%);
+}
+
+.channel-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.channel-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--wii-blue-deep);
+}
+
+.difficulty-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.difficulty-pill.easy {
+  background: #d8f7e8;
+  color: #137848;
+}
+
+.difficulty-pill.medium {
+  background: #d7f1ff;
+  color: #0369a1;
+}
+
+.difficulty-pill.hard {
+  background: #fff0c2;
+  color: #9a5b00;
+}
+
+.channel-card-meta {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--wii-text-muted);
+}
+
+.channel-card-pts {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff5c4;
+  border: 1.5px solid #f0b800;
+  color: #6b4600;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+/* Origami Workshop */
+.workshop-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workshop-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--surface-glass);
+  border: 2px solid var(--border-glow);
+  box-shadow: 0 8px 18px rgba(20, 76, 134, 0.14);
+}
+
+.workshop-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workshop-title strong {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--wii-blue-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workshop-title span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--wii-text-muted);
+}
+
+.timer-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #eef8ff 0%, #cce9fd 100%);
+  border: 2px solid #7cc7f4;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--wii-blue-deep);
+}
+
+.timer-pill.urgent {
+  background: linear-gradient(180deg, #fff0d1 0%, #ffd27a 100%);
+  border-color: var(--amber);
+  color: #7c4100;
+  animation: pulse-urgent 0.9s ease-in-out infinite;
+}
+
+.timer-pill.expired {
+  background: linear-gradient(180deg, #ffe5e9 0%, #ffc4cd 100%);
+  border-color: var(--danger);
+  color: #7d1e2b;
+  animation: none;
+}
+
+@keyframes pulse-urgent {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.origami-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #eaf5ff;
+  border: 2.5px solid #ffffff;
+  box-shadow: var(--shadow-card);
+  touch-action: none;
+}
+
+.origami-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #eaf5ff;
+}
+
+.workshop-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workshop-actions .wii-btn-success {
+  flex: 1.5;
+}
+
+.workshop-actions .wii-btn-soft {
+  flex: 0.7;
+  font-size: 0.92rem;
+}
+
+/* Results Card */
+.results-card {
+  text-align: center;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #fff6c9 0%, #ffdf6e 100%);
+  border: 2px solid #f0b400;
+  color: #6b4600;
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.total-score-wrap {
+  margin: 2px 0;
+}
+
+.total-score-num {
+  font-size: clamp(2.8rem, 11vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--wii-cyan-dark);
+  letter-spacing: -0.03em;
+}
+
+.total-score-den {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--wii-text-muted);
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f8fcff 0%, #e7f3fd 100%);
+  border: 1.5px solid var(--border-silver);
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--wii-blue-deep);
+}
+
+.breakdown-row span:last-child {
+  color: var(--wii-cyan-dark);
+  font-weight: 900;
+}
+
+/* FX Sparkles */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  animation: burst 0.9s var(--ease-wii) forwards;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot));
+  }
+}
+
+@media (min-width: 600px) {
+  .choices-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wii-card {
+    padding: 30px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .logo-orb,
+  .timer-pill.urgent {
+    animation: none;
+  }
+  .wii-card,
+  .feedback {
+    animation: none;
+  }
+}
