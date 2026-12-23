@@ -1,0 +1,6 @@
+# Cloned upstream origami engine (only built static viewer is vendored)
+origami-engine/
+
+# OS / editor noise
+.DS_Store
+*.log
