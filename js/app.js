@@ -212,7 +212,6 @@ function renderTitle() {
             <path d="M32 14L35.5 23L45 24L38 31L40 40L32 35" fill="#F5B400" opacity="0.5"/>
           </svg>
         </div>
-        <span class="title-kicker">★ Official Family Quiz ★</span>
         <h1>Quazzaing<br />Christmas</h1>
         <p class="subtitle">
           Three winter rounds made for playing together on your phones.
