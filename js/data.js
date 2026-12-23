@@ -69,20 +69,13 @@ export const ROUNDS = [
       {
         id: 'p1',
         type: 'text',
-        prompt: 'Which classic Christmas song do these emojis describe?',
-        visualText: '👀 + 👩‍🦱 + 💋 + 🎅',
-        placeholder: 'Type the song title…',
-        acceptedAnswers: [
-          'i saw mommy kissing santa claus',
-          'i saw mummy kissing santa claus',
-          'mommy kissing santa claus',
-          'mummy kissing santa claus',
-          'i saw mommy kissing santa',
-          'i saw mummy kissing santa'
-        ],
-        displayAnswer: 'I Saw Mommy Kissing Santa Claus',
+        prompt: 'Which classic Christmas carol do these emojis describe?',
+        visualText: '🕯️ + 🤫 + 🌙',
+        placeholder: 'Type the carol title…',
+        acceptedAnswers: ['silent night', 'silent nite'],
+        displayAnswer: 'Silent Night',
         points: 10,
-        explanation: 'Eyes + mum + kiss + Santa = I Saw Mommy (or Mummy!) Kissing Santa Claus.'
+        explanation: 'Candlelight, hush, and moon = Silent Night.'
       },
       {
         id: 'p2',
