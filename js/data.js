@@ -106,7 +106,7 @@ export const ROUNDS = [
         prompt: 'If both clues below are true, what is the value of one Gold Star?',
         visualSvg: `
           <svg viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="Two blue baubles equal one gold star. One gold star plus one blue bauble equals 15.">
-            <g transform="translate(22,22)">
+            <g transform="translate(74,18)">
               <circle cx="20" cy="18" r="14" fill="#23aaf0" stroke="#ffffff" stroke-width="2.5"/>
               <circle cx="15" cy="13" r="4" fill="#9de5ff" opacity="0.9"/>
               <rect x="16" y="1" width="8" height="5" rx="1.5" fill="#f5b400"/>
@@ -117,7 +117,7 @@ export const ROUNDS = [
               <polygon points="154,2 159,13 171,14 162,22 164,34 154,28 144,34 146,22 137,14 149,13" fill="#f5b400" stroke="#ffffff" stroke-width="2"/>
             </g>
             <line x1="20" y1="62" x2="300" y2="62" stroke="#bfdcf2" stroke-width="2" stroke-dasharray="5 5"/>
-            <g transform="translate(22,72)">
+            <g transform="translate(66,70)">
               <polygon points="22,0 27,11 39,12 30,20 32,32 22,26 12,32 14,20 5,12 17,11" fill="#f5b400" stroke="#ffffff" stroke-width="2"/>
               <text x="62" y="23" font-size="22" font-weight="900" fill="#163357" text-anchor="middle">+</text>
               <circle cx="96" cy="17" r="14" fill="#23aaf0" stroke="#ffffff" stroke-width="2.5"/>
