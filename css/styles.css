@@ -134,8 +134,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 6px 8px;
   margin-bottom: 12px;
   border-radius: var(--radius-card);
   background: linear-gradient(180deg, #f4f9ff 0%, #cce3fa 100%);
@@ -148,36 +148,39 @@ body {
 .hud-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  min-width: 0;
 }
 
 .round-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 8px;
   background: linear-gradient(180deg, #1d6ec2 0%, #0d4588 100%);
   border: 2px solid #092a57;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #ffffff;
   text-shadow: 0 1px 0 #062144;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .hud-timer-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
+  gap: 3px;
+  padding: 4px 7px;
   border-radius: 8px;
   background: linear-gradient(180deg, #ffffff 0%, #d4e8fc 100%);
   border: 2px solid #1e5b9e;
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 900;
   color: var(--wii-blue-deep);
+  white-space: nowrap;
 }
 
 .hud-timer-pill.urgent {
@@ -197,15 +200,16 @@ body {
 .score-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
+  gap: 3px;
+  padding: 4px 8px;
   border-radius: 8px;
   background: linear-gradient(180deg, #fff3a6 0%, #ffcb2e 100%);
   border: 2px solid #9e6a00;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 900;
   color: #4f3100;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
 }
 
 .score-pill.bump {
@@ -230,9 +234,9 @@ body {
   background: linear-gradient(180deg, #ffffff 0%, #e4f3fe 100%);
   color: var(--wii-blue-deep);
   border-radius: var(--radius-pill);
-  min-width: 40px;
-  height: 36px;
-  padding: 0 11px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
