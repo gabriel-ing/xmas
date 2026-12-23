@@ -99,6 +99,17 @@ function bumpScorePill() {
   pill.classList.add('bump');
 }
 
+function confirmAndRestart() {
+  audio.tap();
+  const ok = window.confirm('Start over from the beginning? This will clear your score and timers.');
+  if (!ok) return;
+  clearActiveTimer();
+  clearState();
+  state = createInitialState();
+  audio.setEnabled(state.soundEnabled);
+  render();
+}
+
 function toggleSound() {
   state.soundEnabled = !state.soundEnabled;
   audio.setEnabled(state.soundEnabled);
@@ -141,6 +152,9 @@ function renderHud() {
     </div>
     <div class="hud-group">
       <span id="hud-score" class="score-pill" aria-label="Score">⭐ ${getTotalScore()}</span>
+      <button type="button" id="hud-restart-btn" class="icon-pill" aria-label="Start over" title="Start over">
+        ↺
+      </button>
       <button type="button" id="sound-toggle" class="icon-pill" aria-label="${
         state.soundEnabled ? 'Mute sound' : 'Unmute sound'
       }" title="Toggle sound">
@@ -149,6 +163,7 @@ function renderHud() {
     </div>
   `;
 
+  document.getElementById('hud-restart-btn')?.addEventListener('click', confirmAndRestart);
   document.getElementById('sound-toggle')?.addEventListener('click', toggleSound);
 }
 
@@ -688,8 +703,13 @@ function renderOrigamiPlay() {
           <strong>${model.icon} ${escapeHtml(model.name)} (${escapeHtml(model.difficulty)})</strong>
           <span>+${model.points} pts · Drag to orbit · Pinch to zoom</span>
         </div>
-        <div id="origami-timer" class="timer-pill" aria-live="polite">
-          ⏱ 3:00
+        <div class="hud-group">
+          <div id="origami-timer" class="timer-pill" aria-live="polite">
+            ⏱ 3:00
+          </div>
+          <button type="button" id="workshop-restart-btn" class="icon-pill" aria-label="Start over" title="Start over">
+            ↺
+          </button>
         </div>
       </div>
 
@@ -716,6 +736,7 @@ function renderOrigamiPlay() {
   const timerEl = document.getElementById('origami-timer');
   const doneBtn = document.getElementById('origami-done-btn');
   const skipBtn = document.getElementById('origami-skip-btn');
+  document.getElementById('workshop-restart-btn')?.addEventListener('click', confirmAndRestart);
 
   const endTime = state.origamiEndTime || Date.now() + ORIGAMI_TIME_LIMIT_MS;
   state.origamiEndTime = endTime;
