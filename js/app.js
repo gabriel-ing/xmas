@@ -117,7 +117,7 @@ function renderHud() {
     const r = ROUNDS[state.roundIndex];
     badgeLabel = r ? `${r.icon} ${r.shortLabel}` : 'Quiz';
   } else if (state.screen === 'origami-select') {
-    badgeLabel = '🦢 Round 3';
+    badgeLabel = '🎁 Round 3';
   } else if (state.screen === 'results') {
     badgeLabel = '🏁 Finished';
   }
@@ -214,8 +214,8 @@ function renderTitle() {
             <span class="mini-channel-sub">4 Qs · 5:00</span>
           </div>
           <div class="mini-channel">
-            <span class="mini-channel-icon">🦢</span>
-            <span class="mini-channel-label">Origami</span>
+            <span class="mini-channel-icon">🎁</span>
+            <span class="mini-channel-label">Finale</span>
             <span class="mini-channel-sub">3:00 timer</span>
           </div>
         </div>
@@ -476,7 +476,7 @@ function renderQuiz() {
     : allAnswered
       ? state.roundIndex + 1 < ROUNDS.length
         ? `Start ${ROUNDS[state.roundIndex + 1].shortLabel} →`
-        : 'Origami Finale →'
+        : 'Mystery Finale →'
       : 'Finish Round →';
 
   const navHtml = `
@@ -619,6 +619,12 @@ function submitAnswer(question, value, correct, sourceEl) {
 }
 
 function renderOrigamiSelect() {
+  const tierCopy = {
+    easy: { icon: '🎁', blurb: 'A gentle finale challenge. Worth 10 points.' },
+    medium: { icon: '✨', blurb: 'A step up in difficulty. Worth 20 points.' },
+    hard: { icon: '🔥', blurb: 'The toughest finale challenge. Worth 30 points.' }
+  };
+
   screenEl.innerHTML = `
     <section class="wii-card">
       <div class="card-inner">
@@ -626,29 +632,30 @@ function renderOrigamiSelect() {
           <span>Round 3 of 3</span>
           <span class="points-tag">3:00 Timer</span>
         </div>
-        <h2>Origami Finale</h2>
+        <h2>Mystery Finale</h2>
         <p class="subtitle">
-          Grab a square sheet of paper and pick your challenge. The <strong>3-minute timer</strong> starts as soon as you choose!
+          Pick your difficulty to reveal the final challenge. The <strong>3-minute timer</strong> starts as soon as you choose!
         </p>
 
         <div class="origami-grid">
-          ${ORIGAMI_MODELS.map(
-            (m) => `
+          ${ORIGAMI_MODELS.map((m) => {
+            const meta = tierCopy[m.id] || { icon: '🎁', blurb: 'Final challenge.' };
+            return `
             <button type="button" class="channel-card" data-model="${m.id}">
-              <div class="channel-card-icon ${m.id}" aria-hidden="true">${m.icon}</div>
+              <div class="channel-card-icon ${m.id}" aria-hidden="true">${meta.icon}</div>
               <div class="channel-card-body">
                 <div class="channel-card-title">
-                  <span>${escapeHtml(m.name)}</span>
-                  <span class="difficulty-pill ${m.id}">${escapeHtml(m.difficulty)}</span>
+                  <span>${escapeHtml(m.difficulty)}</span>
+                  <span class="difficulty-pill ${m.id}">Locked</span>
                 </div>
                 <div class="channel-card-meta">
-                  ${m.steps} steps · ${escapeHtml(m.blurb)}
+                  ${escapeHtml(meta.blurb)}
                 </div>
               </div>
               <div class="channel-card-pts">+${m.points}</div>
             </button>
-          `
-          ).join('')}
+          `;
+          }).join('')}
         </div>
       </div>
     </section>
