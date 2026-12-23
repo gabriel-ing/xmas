@@ -242,7 +242,6 @@ function renderTitle() {
             class="wii-input"
             type="text"
             maxlength="24"
-            placeholder="e.g. Aunt Clara"
             autocomplete="nickname"
             value="${escapeHtml(state.playerName)}"
           />
