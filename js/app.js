@@ -124,10 +124,11 @@ function renderHud() {
 
   const showRoundTimer = state.screen === 'quiz';
   const activeRound = showRoundTimer ? ROUNDS[state.roundIndex] : null;
+  const roundLimitMs = activeRound?.timeLimitMs ?? ROUND_TIME_LIMIT_MS;
   const endTime = activeRound ? state.roundEndTimes?.[activeRound.id] : null;
   const initialTimerText = endTime
     ? formatTime(Math.max(0, endTime - Date.now()))
-    : formatTime(ROUND_TIME_LIMIT_MS);
+    : formatTime(roundLimitMs);
 
   hudEl.innerHTML = `
     <div class="hud-group">
@@ -206,7 +207,7 @@ function renderTitle() {
           <div class="mini-channel">
             <span class="mini-channel-icon">❄️</span>
             <span class="mini-channel-label">Riddles</span>
-            <span class="mini-channel-sub">4 Qs · 5:00</span>
+            <span class="mini-channel-sub">4 Qs · 2:00</span>
           </div>
           <div class="mini-channel">
             <span class="mini-channel-icon">🧩</span>
@@ -348,7 +349,7 @@ function renderRoundIntro() {
         <h2>${escapeHtml(round.title)}</h2>
         <p class="subtitle">${escapeHtml(round.intro)}</p>
         <p class="single-try-note">
-          ${round.questions.length} questions · 10 pts each · 5:00 timer · Go back &amp; forth freely
+          ${round.questions.length} questions · 10 pts each · ${formatTime(round.timeLimitMs ?? ROUND_TIME_LIMIT_MS)} timer · Go back &amp; forth freely
         </p>
         <button type="button" id="begin-round-btn" class="wii-btn wii-btn-primary">
           <span>Begin ${escapeHtml(round.shortLabel)}</span>
@@ -361,7 +362,7 @@ function renderRoundIntro() {
     audio.tap();
     state.roundEndTimes = state.roundEndTimes || {};
     if (!state.roundEndTimes[round.id]) {
-      state.roundEndTimes[round.id] = Date.now() + ROUND_TIME_LIMIT_MS;
+      state.roundEndTimes[round.id] = Date.now() + (round.timeLimitMs ?? ROUND_TIME_LIMIT_MS);
     }
     state.screen = 'quiz';
     state.questionIndex = 0;
@@ -380,7 +381,8 @@ function renderQuiz() {
 
   state.roundEndTimes = state.roundEndTimes || {};
   state.timedOutRounds = state.timedOutRounds || {};
-  const endTime = state.roundEndTimes[round.id] || Date.now() + ROUND_TIME_LIMIT_MS;
+  const endTime =
+    state.roundEndTimes[round.id] || Date.now() + (round.timeLimitMs ?? ROUND_TIME_LIMIT_MS);
   state.roundEndTimes[round.id] = endTime;
   persist();
 

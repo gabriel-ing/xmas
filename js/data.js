@@ -7,8 +7,9 @@ export const ROUNDS = [
     shortLabel: 'Round 1',
     title: 'Winter Riddles',
     icon: '❄️',
+    timeLimitMs: 2 * 60 * 1000,
     intro:
-      'Four trickier winter riddles. You have 5 minutes for the whole round and can jump back and forth — typos are forgiven, one locked guess each!',
+      'Four trickier winter riddles. You have 2 minutes for the whole round and can jump back and forth — typos are forgiven, one locked guess each!',
     questions: [
       {
         id: 'r1',
@@ -61,6 +62,7 @@ export const ROUNDS = [
     shortLabel: 'Round 2',
     title: 'North Pole Puzzles',
     icon: '🧩',
+    timeLimitMs: 5 * 60 * 1000,
     intro:
       'Four tougher logic, emoji, and word puzzles. 5 minutes for the round — flip back and forth freely, typos forgiven!',
     questions: [

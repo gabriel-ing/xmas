@@ -4,7 +4,7 @@ A static-only, mobile-first Christmas family quiz with a retro 2000s (naughties)
 
 ## Rounds
 
-1. **Winter Riddles** — 4 adult text riddles (5-minute round timer, back & forward navigation, single locked try each, 10 pts each)
+1. **Winter Riddles** — 4 adult text riddles (2-minute round timer, back & forward navigation, single locked try each, 10 pts each)
 2. **North Pole Puzzles** — 4 adult puzzles: emoji carol, number sequence, inline SVG ornament balance, and anagram (5-minute round timer, back & forward navigation, single locked try each, 10 pts each)
 3. **Origami Finale** — 3-minute countdown (`Date.now()`-backed in `localStorage`) with 3 selectable models from [`origami-engine`](https://github.com/gabriel-ing/origami-engine):
    - **Easy:** Santa Hat (`hat`, 4 steps, +10 pts)
