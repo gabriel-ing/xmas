@@ -124,14 +124,14 @@ describe('quiz data integrity', () => {
     assert.equal(scrambled, target);
   });
 
-  it('defines easy, medium, and hard origami models mapped to hat, bauble, tree', () => {
+  it('defines easy, medium, and hard origami models mapped to bauble, tree, dragon', () => {
     assert.equal(ORIGAMI_MODELS.length, 3);
     assert.deepEqual(
       ORIGAMI_MODELS.map((m) => ({ id: m.id, modelKey: m.modelKey })),
       [
-        { id: 'easy', modelKey: 'hat' },
-        { id: 'medium', modelKey: 'bauble' },
-        { id: 'hard', modelKey: 'tree' }
+        { id: 'easy', modelKey: 'bauble' },
+        { id: 'medium', modelKey: 'tree' },
+        { id: 'hard', modelKey: 'dragon' }
       ]
     );
     assert.ok(ORIGAMI_MODELS[0].points < ORIGAMI_MODELS[1].points);

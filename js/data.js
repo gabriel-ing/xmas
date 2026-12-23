@@ -140,33 +140,33 @@ export const ROUNDS = [
 export const ORIGAMI_MODELS = [
   {
     id: 'easy',
-    modelKey: 'hat',
-    name: 'Santa Hat',
-    difficulty: 'Easy',
-    icon: '🎅',
-    steps: 4,
-    points: 10,
-    blurb: 'Turn up a contrasting brim and bend the tip.'
-  },
-  {
-    id: 'medium',
     modelKey: 'bauble',
     name: 'Winter Bauble',
-    difficulty: 'Medium',
+    difficulty: 'Easy',
     icon: '🔮',
     steps: 8,
-    points: 20,
+    points: 10,
     blurb: 'Shape four corners around a centered gold cap.'
   },
   {
-    id: 'hard',
+    id: 'medium',
     modelKey: 'tree',
     name: 'Christmas Tree',
-    difficulty: 'Hard',
+    difficulty: 'Medium',
     icon: '🎄',
     steps: 11,
-    points: 30,
+    points: 20,
     blurb: 'Lift individual flaps for the trunk and branches.'
+  },
+  {
+    id: 'hard',
+    modelKey: 'dragon',
+    name: 'Ember Dragon',
+    difficulty: 'Hard',
+    icon: '🐉',
+    steps: 16,
+    points: 30,
+    blurb: 'Fold a fierce origami dragon before time runs out!'
   }
 ];
 
