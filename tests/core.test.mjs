@@ -8,7 +8,11 @@ import {
   ORIGAMI_TIME_LIMIT_MS,
   getRank
 } from '../js/data.js';
-import { normalizeAnswer, isTextAnswerCorrect } from '../js/matcher.js';
+import {
+  normalizeAnswer,
+  levenshtein,
+  isTextAnswerCorrect
+} from '../js/matcher.js';
 import { formatTime } from '../js/timer.js';
 
 describe('matcher', () => {
@@ -21,18 +25,35 @@ describe('matcher', () => {
     assert.equal(normalizeAnswer(undefined), '');
   });
 
-  it('matches accepted answers forgivingly', () => {
-    assert.equal(isTextAnswerCorrect('a candle', ['candle']), true);
-    assert.equal(isTextAnswerCorrect('THE CANDLES!!', ['candle', 'candles']), true);
-    assert.equal(isTextAnswerCorrect('  jack frost  ', ['frost', 'jack frost']), true);
-    assert.equal(isTextAnswerCorrect('Stocking.', ['stocking', 'stockings']), true);
+  it('computes edit distance accurately', () => {
+    assert.equal(levenshtein('calendar', 'calendar'), 0);
+    assert.equal(levenshtein('calendar', 'calender'), 1);
+    assert.equal(levenshtein('mistletoe', 'misletoe'), 1);
+    assert.equal(levenshtein('', 'abc'), 3);
   });
 
-  it('rejects empty or incorrect guesses', () => {
-    assert.equal(isTextAnswerCorrect('', ['candle']), false);
-    assert.equal(isTextAnswerCorrect('   ', ['candle']), false);
-    assert.equal(isTextAnswerCorrect('snowman', ['snowflake']), false);
-    assert.equal(isTextAnswerCorrect('candle', []), false);
+  it('matches exact and forgivingly misspelled answers', () => {
+    assert.equal(isTextAnswerCorrect('a stamp!', ['stamp']), true);
+    assert.equal(isTextAnswerCorrect('calender', ['calendar']), true);
+    assert.equal(isTextAnswerCorrect('misletoe', ['mistletoe']), true);
+    assert.equal(isTextAnswerCorrect('icicl', ['icicle']), true);
+    assert.equal(isTextAnswerCorrect('i think its a stamp', ['stamp']), true);
+    assert.equal(
+      isTextAnswerCorrect('i saw mummy kising santa clause', [
+        'i saw mommy kissing santa claus',
+        'i saw mummy kissing santa claus'
+      ]),
+      true
+    );
+  });
+
+  it('rejects empty, numeric-close, or genuinely wrong guesses', () => {
+    assert.equal(isTextAnswerCorrect('', ['icicle']), false);
+    assert.equal(isTextAnswerCorrect('   ', ['icicle']), false);
+    assert.equal(isTextAnswerCorrect('snowman', ['icicle']), false);
+    assert.equal(isTextAnswerCorrect('cat', ['hat']), false);
+    assert.equal(isTextAnswerCorrect('12', ['15']), false);
+    assert.equal(isTextAnswerCorrect('icicle', []), false);
   });
 });
 
@@ -89,6 +110,16 @@ describe('quiz data integrity', () => {
         }
       }
     }
+  });
+
+  it('uses free-text input for the emoji song puzzle and keeps anagram letters exact', () => {
+    const p1 = ROUNDS[1].questions.find((q) => q.id === 'p1');
+    const p4 = ROUNDS[1].questions.find((q) => q.id === 'p4');
+    assert.equal(p1.type, 'text');
+    assert.equal(p4.type, 'text');
+    const scrambled = p4.visualText.replace(/\s+/g, '').toLowerCase().split('').sort().join('');
+    const target = p4.acceptedAnswers[0].toLowerCase().split('').sort().join('');
+    assert.equal(scrambled, target);
   });
 
   it('defines easy, medium, and hard origami models mapped to hat, bauble, tree', () => {

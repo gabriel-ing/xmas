@@ -8,67 +8,51 @@ export const ROUNDS = [
     title: 'Winter Riddles',
     icon: '❄️',
     intro:
-      'Four crisp Christmas riddles. You have 5 minutes for the whole round and can jump back and forth — one locked guess each!',
+      'Four trickier winter riddles. You have 5 minutes for the whole round and can jump back and forth — typos are forgiven, one locked guess each!',
     questions: [
       {
         id: 'r1',
         type: 'text',
         prompt:
-          'I’m dressed in white from head to toe, yet never feel the biting snow. I shrink each time I share my light, and weep clear tears throughout the night. What am I?',
+          'I hang from the eaves like a silver spear, born of a thaw yet frozen in place. I grow in the cold without soil or seed, and vanish the moment I start to weep. What am I?',
         placeholder: 'Type your answer…',
-        acceptedAnswers: ['candle', 'candles', 'christmas candle', 'taper'],
-        displayAnswer: 'A candle',
+        acceptedAnswers: ['icicle', 'icicles', 'ice cycle'],
+        displayAnswer: 'An icicle',
         points: 10,
-        explanation: 'Warm wax melts down like clear tears as the wick burns.'
+        explanation: 'Icicles form from dripping meltwater that refreezes into a sharp hanging spike.'
       },
       {
         id: 'r2',
         type: 'text',
         prompt:
-          'I have a thousand needles, yet I never sew a seam. I hold up stars and glowing lights inside your winter dream. What am I?',
+          'On December 24th I cross oceans, deserts, and snow-capped peaks to reach millions of homes — yet I never once leave my corner. What am I?',
         placeholder: 'Type your answer…',
-        acceptedAnswers: [
-          'christmas tree',
-          'pine tree',
-          'fir tree',
-          'evergreen',
-          'evergreen tree',
-          'spruce',
-          'spruce tree',
-          'tree'
-        ],
-        displayAnswer: 'A Christmas tree',
+        acceptedAnswers: ['stamp', 'postage stamp', 'stamps'],
+        displayAnswer: 'A stamp',
         points: 10,
-        explanation: 'Evergreen needles stay sharp and green all winter long.'
+        explanation: 'A postage stamp travels the world on a letter while staying in the top-right corner.'
       },
       {
         id: 'r3',
         type: 'text',
         prompt:
-          'I paint your window overnight without a single brush in sight. I vanish in the morning glow, though I am neither rain nor snow. What am I?',
+          'You hear me before you see me, and see me only when the air turns sharp and cold. I’m born from your own warmth, fade in a heartbeat, and leave no mark behind. What am I?',
         placeholder: 'Type your answer…',
-        acceptedAnswers: [
-          'frost',
-          'jack frost',
-          'window frost',
-          'hoarfrost',
-          'ice crystal',
-          'ice crystals'
-        ],
-        displayAnswer: 'Frost',
+        acceptedAnswers: ['breath', 'your breath', 'warm breath', 'my breath'],
+        displayAnswer: 'Your breath',
         points: 10,
-        explanation: 'Crystalline frost patterns disappear as soon as the sun warms the glass.'
+        explanation: 'Warm moisture in your breath condenses into a brief cloud in freezing air.'
       },
       {
         id: 'r4',
         type: 'text',
         prompt:
-          'You can catch me by the dozens on a chilly winter night, but try to hold me in your palm and I vanish out of sight. What am I?',
+          'I’m opened with delight on Christmas Day, yet have no ribbon, box, or bow. Turn my face and I mark the year ahead; ignore me and the months still go. What am I?',
         placeholder: 'Type your answer…',
-        acceptedAnswers: ['snowflake', 'snowflakes', 'snow flake', 'snow'],
-        displayAnswer: 'A snowflake',
+        acceptedAnswers: ['calendar', 'wall calendar', 'advent calendar'],
+        displayAnswer: 'A calendar',
         points: 10,
-        explanation: 'Body heat melts a snowflake almost the instant it lands in your hand.'
+        explanation: 'A new calendar marks out the coming year page by page.'
       }
     ]
   },
@@ -78,35 +62,43 @@ export const ROUNDS = [
     title: 'North Pole Puzzles',
     icon: '🧩',
     intro:
-      'Four quick logic and word puzzles to warm up your hands. 5 minutes for the round — flip back and forth freely, single try each!',
+      'Four tougher logic, emoji, and word puzzles. 5 minutes for the round — flip back and forth freely, typos forgiven!',
     questions: [
       {
         id: 'p1',
-        type: 'choice',
-        prompt: 'Which classic Christmas carol do these emojis describe?',
-        visualText: '🕯️ + 🤫 + 🌙',
-        options: ['O Holy Night', 'Silent Night', 'Silver Bells', 'Star of Wonder'],
-        correctIndex: 1,
+        type: 'text',
+        prompt: 'Which classic Christmas song do these emojis describe?',
+        visualText: '👀 + 👩‍🦱 + 💋 + 🎅',
+        placeholder: 'Type the song title…',
+        acceptedAnswers: [
+          'i saw mommy kissing santa claus',
+          'i saw mummy kissing santa claus',
+          'mommy kissing santa claus',
+          'mummy kissing santa claus',
+          'i saw mommy kissing santa',
+          'i saw mummy kissing santa'
+        ],
+        displayAnswer: 'I Saw Mommy Kissing Santa Claus',
         points: 10,
-        explanation: 'Candlelight, hush, and moon = Silent Night.'
+        explanation: 'Eyes + mum + kiss + Santa = I Saw Mommy (or Mummy!) Kissing Santa Claus.'
       },
       {
         id: 'p2',
         type: 'choice',
         prompt:
-          'An elf wraps 2 gifts on Day 1, then follows a secret rule each day. What number comes next?',
-        visualText: '2 → 5 → 11 → 23 → ?',
-        options: ['35', '44', '47', '49'],
+          'An elf stacks presents following a hidden pattern each hour. What number comes next?',
+        visualText: '2 → 6 → 12 → 20 → 30 → ?',
+        options: ['38', '40', '42', '44'],
         correctIndex: 2,
         points: 10,
-        explanation: 'Each day is double the previous plus 1: (23 × 2) + 1 = 47.'
+        explanation: 'The gaps grow by 2 each time (+4, +6, +8, +10, +12): 30 + 12 = 42.'
       },
       {
         id: 'p3',
         type: 'choice',
         prompt: 'If both clues below are true, what is the value of one Gold Star?',
         visualSvg: `
-          <svg viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="Two blue baubles equal one gold star. One gold star plus one blue bauble equals 15.">
+          <svg viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="Two blue baubles equal one gold star. One gold star plus one blue bauble equals 27.">
             <g transform="translate(74,18)">
               <circle cx="20" cy="18" r="14" fill="#23aaf0" stroke="#ffffff" stroke-width="2.5"/>
               <circle cx="15" cy="13" r="4" fill="#9de5ff" opacity="0.9"/>
@@ -125,25 +117,25 @@ export const ROUNDS = [
               <circle cx="91" cy="12" r="4" fill="#9de5ff" opacity="0.9"/>
               <rect x="92" y="0" width="8" height="5" rx="1.5" fill="#f5b400"/>
               <text x="136" y="23" font-size="22" font-weight="900" fill="#163357" text-anchor="middle">=</text>
-              <text x="174" y="24" font-size="24" font-weight="900" fill="#007ec4" text-anchor="middle">15</text>
+              <text x="174" y="24" font-size="24" font-weight="900" fill="#007ec4" text-anchor="middle">27</text>
             </g>
           </svg>
         `,
-        options: ['5', '8', '10', '12'],
-        correctIndex: 2,
+        options: ['9', '12', '15', '18'],
+        correctIndex: 3,
         points: 10,
-        explanation: 'Three baubles equal 15, so each bauble is 5 and the star is 10.'
+        explanation: 'Three baubles equal 27, so each bauble is 9 and the Gold Star is 18.'
       },
       {
         id: 'p4',
         type: 'text',
-        prompt: 'Unscramble these 8 letters to find something hung by the fire:',
-        visualText: 'N  G  I  K  C  O  S  T',
+        prompt: 'Unscramble these 9 letters to find a festive doorway tradition:',
+        visualText: 'T  E  L  I  M  E  T  O  S',
         placeholder: 'Type the unscrambled word…',
-        acceptedAnswers: ['stocking', 'stockings'],
-        displayAnswer: 'Stocking',
+        acceptedAnswers: ['mistletoe'],
+        displayAnswer: 'Mistletoe',
         points: 10,
-        explanation: 'N-G-I-K-C-O-S-T rearranges cleanly to STOCKING.'
+        explanation: 'T-E-L-I-M-E-T-O-S rearranges cleanly to MISTLETOE.'
       }
     ]
   }
