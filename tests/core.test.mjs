@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   ROUNDS,
   ORIGAMI_MODELS,
+  ROUND_TIME_LIMIT_MS,
   ORIGAMI_TIME_LIMIT_MS,
   getRank
 } from '../js/data.js';
@@ -47,7 +48,8 @@ describe('timer', () => {
     assert.equal(formatTime(-5000), '0:00');
   });
 
-  it('sets origami time limit to 3 minutes', () => {
+  it('sets quiz round limit to 5 minutes and origami limit to 3 minutes', () => {
+    assert.equal(ROUND_TIME_LIMIT_MS, 300000);
     assert.equal(ORIGAMI_TIME_LIMIT_MS, 180000);
   });
 });

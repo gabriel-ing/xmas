@@ -1,65 +1,66 @@
 :root {
-  /* Wii-Era North Pole Palette */
-  --sky-top: #e8f6ff;
-  --sky-mid: #b2dcfa;
-  --sky-bottom: #63b2f0;
-  --aurora-cyan: #7cf0ff;
+  /* Naughties Darker Blue Christmas Palette */
+  --sky-top: #0b2d63;
+  --sky-mid: #16519e;
+  --sky-bottom: #2778c8;
+  --aurora-cyan: #2ab4ff;
 
-  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-glass: #eef6ff;
   --surface-solid: #ffffff;
-  --surface-soft: #eef7ff;
-  --border-silver: #bfdcf2;
-  --border-glow: rgba(255, 255, 255, 0.95);
+  --surface-soft: #ddecfb;
+  --border-silver: #5e90c7;
+  --border-dark: #10396e;
+  --border-glow: #ffffff;
 
-  --wii-cyan-light: #67ddff;
-  --wii-cyan: #00a9ef;
-  --wii-cyan-dark: #007ec4;
-  --wii-blue-deep: #153459;
-  --wii-text: #163357;
-  --wii-text-muted: #4b6d92;
+  --wii-cyan-light: #4cd4ff;
+  --wii-cyan: #0b88e5;
+  --wii-cyan-dark: #0753a6;
+  --wii-blue-deep: #0b264e;
+  --wii-text: #0d2b57;
+  --wii-text-muted: #2e5685;
 
-  --gold-light: #ffe27a;
+  --gold-light: #fff08c;
   --gold: #f5b400;
-  --gold-dark: #c98600;
+  --gold-dark: #b37300;
 
-  --success-light: #6ce8ad;
-  --success: #1fb36f;
-  --success-dark: #158751;
+  --success-light: #5be69c;
+  --success: #169e5c;
+  --success-dark: #0d663a;
 
-  --danger-light: #ff99a4;
-  --danger: #e25566;
-  --danger-dark: #b93647;
+  --danger-light: #ff8c9a;
+  --danger: #d93b52;
+  --danger-dark: #8f1d2e;
 
-  --amber-light: #ffd07a;
-  --amber: #f29d18;
-  --amber-dark: #c47400;
+  --amber-light: #ffd275;
+  --amber: #e88a07;
+  --amber-dark: #9e5400;
 
-  /* Typography */
-  --font-rounded: 'Nunito', ui-rounded, 'SF Pro Rounded',
-    'Hiragino Maru Gothic ProN', system-ui, -apple-system, sans-serif;
+  /* Naughties Typography */
+  --font-rounded: 'Trebuchet MS', 'Verdana', 'Nunito', system-ui, sans-serif;
+  --font-display: 'Trebuchet MS', 'Arial Black', 'Nunito', sans-serif;
 
-  /* Radii */
-  --radius-card: 26px;
-  --radius-channel: 22px;
-  --radius-input: 16px;
-  --radius-pill: 999px;
+  /* Boxier 2000s Radii */
+  --radius-card: 16px;
+  --radius-channel: 14px;
+  --radius-input: 10px;
+  --radius-pill: 12px;
 
-  /* Shadows */
+  /* Hard-Bevel 2000s Shadows */
   --shadow-card:
-    0 18px 40px rgba(20, 76, 134, 0.16),
-    0 4px 10px rgba(20, 76, 134, 0.08),
+    0 6px 0 #092145,
+    0 12px 24px rgba(3, 18, 46, 0.45),
     inset 0 2px 0 rgba(255, 255, 255, 0.95);
   --shadow-button:
-    0 8px 18px rgba(0, 126, 196, 0.28),
-    0 2px 0 rgba(0, 88, 145, 0.35),
-    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+    0 4px 0 #063975,
+    0 6px 12px rgba(4, 24, 56, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6);
   --shadow-button-soft:
-    0 6px 14px rgba(24, 78, 135, 0.12),
-    0 2px 0 rgba(162, 199, 229, 0.6),
-    inset 0 2px 0 rgba(255, 255, 255, 0.98);
+    0 3px 0 #3f6d9e,
+    0 5px 10px rgba(4, 24, 56, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
   --shadow-pressed:
-    0 2px 6px rgba(0, 100, 160, 0.2),
-    inset 0 2px 4px rgba(0, 60, 100, 0.18);
+    0 1px 0 #063975,
+    inset 0 2px 4px rgba(0, 35, 80, 0.28);
 
   /* Motion */
   --ease-wii: cubic-bezier(0.22, 1, 0.36, 1);

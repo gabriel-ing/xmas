@@ -1,6 +1,7 @@
 import {
   ROUNDS,
   ORIGAMI_MODELS,
+  ROUND_TIME_LIMIT_MS,
   ORIGAMI_TIME_LIMIT_MS,
   getRank
 } from './data.js';
@@ -111,7 +112,7 @@ function renderHud() {
   hudEl.classList.toggle('hidden', !showHud);
   if (!showHud) return;
 
-  let badgeLabel = 'North Pole';
+  let badgeLabel = 'Quazzaing Christmas';
   if (state.screen === 'round-intro' || state.screen === 'quiz') {
     const r = ROUNDS[state.roundIndex];
     badgeLabel = r ? `${r.icon} ${r.shortLabel}` : 'Quiz';
@@ -121,9 +122,21 @@ function renderHud() {
     badgeLabel = '🏁 Finished';
   }
 
+  const showRoundTimer = state.screen === 'quiz';
+  const activeRound = showRoundTimer ? ROUNDS[state.roundIndex] : null;
+  const endTime = activeRound ? state.roundEndTimes?.[activeRound.id] : null;
+  const initialTimerText = endTime
+    ? formatTime(Math.max(0, endTime - Date.now()))
+    : formatTime(ROUND_TIME_LIMIT_MS);
+
   hudEl.innerHTML = `
     <div class="hud-group">
       <span class="round-badge">${escapeHtml(badgeLabel)}</span>
+      ${
+        showRoundTimer
+          ? `<span id="round-timer" class="hud-timer-pill" aria-label="Round time left">⏱ ${initialTimerText}</span>`
+          : ''
+      }
     </div>
     <div class="hud-group">
       <span id="hud-score" class="score-pill" aria-label="Score">⭐ ${getTotalScore()}</span>
@@ -183,22 +196,22 @@ function renderTitle() {
             <path d="M32 14L35.5 23L45 24L38 31L40 40L32 35" fill="#F5B400" opacity="0.5"/>
           </svg>
         </div>
-        <span class="title-kicker">Christmas Family Game</span>
-        <h1>North Pole<br />Challenge</h1>
+        <span class="title-kicker">★ Official Family Quiz ★</span>
+        <h1>Quazzaing<br />Christmas</h1>
         <p class="subtitle">
-          Three quick winter rounds made for playing together on your phones.
+          Three winter rounds made for playing together on your phones.
         </p>
 
         <div class="round-preview-row" aria-label="Rounds overview">
           <div class="mini-channel">
             <span class="mini-channel-icon">❄️</span>
             <span class="mini-channel-label">Riddles</span>
-            <span class="mini-channel-sub">4 Qs · 1 try</span>
+            <span class="mini-channel-sub">4 Qs · 5:00</span>
           </div>
           <div class="mini-channel">
             <span class="mini-channel-icon">🧩</span>
             <span class="mini-channel-label">Puzzles</span>
-            <span class="mini-channel-sub">4 Qs · 1 try</span>
+            <span class="mini-channel-sub">4 Qs · 5:00</span>
           </div>
           <div class="mini-channel">
             <span class="mini-channel-icon">🦢</span>
@@ -286,6 +299,7 @@ function renderTitle() {
 
 function findNextUnanswered() {
   for (let r = 0; r < ROUNDS.length; r++) {
+    if (state.timedOutRounds?.[ROUNDS[r].id]) continue;
     for (let q = 0; q < ROUNDS[r].questions.length; q++) {
       if (!state.answers[ROUNDS[r].questions[q].id]) {
         return { roundIndex: r, questionIndex: q };
@@ -293,6 +307,26 @@ function findNextUnanswered() {
     }
   }
   return null;
+}
+
+function getRoundFirstUnansweredIndex(round) {
+  return round.questions.findIndex((q) => !state.answers[q.id]);
+}
+
+function finishCurrentRound() {
+  const round = ROUNDS[state.roundIndex];
+  if (round && state.roundEndTimes?.[round.id]) {
+    delete state.roundEndTimes[round.id];
+  }
+  if (state.roundIndex + 1 < ROUNDS.length) {
+    state.roundIndex += 1;
+    state.questionIndex = 0;
+    state.screen = 'round-intro';
+  } else {
+    state.screen = 'origami-select';
+  }
+  persist();
+  render();
 }
 
 function renderRoundIntro() {
@@ -314,7 +348,7 @@ function renderRoundIntro() {
         <h2>${escapeHtml(round.title)}</h2>
         <p class="subtitle">${escapeHtml(round.intro)}</p>
         <p class="single-try-note">
-          ${round.questions.length} questions · 10 pts each · Single try
+          ${round.questions.length} questions · 10 pts each · 5:00 timer · Go back &amp; forth freely
         </p>
         <button type="button" id="begin-round-btn" class="wii-btn wii-btn-primary">
           <span>Begin ${escapeHtml(round.shortLabel)}</span>
@@ -325,6 +359,10 @@ function renderRoundIntro() {
 
   document.getElementById('begin-round-btn').addEventListener('click', () => {
     audio.tap();
+    state.roundEndTimes = state.roundEndTimes || {};
+    if (!state.roundEndTimes[round.id]) {
+      state.roundEndTimes[round.id] = Date.now() + ROUND_TIME_LIMIT_MS;
+    }
     state.screen = 'quiz';
     state.questionIndex = 0;
     persist();
@@ -336,26 +374,28 @@ function renderQuiz() {
   const round = ROUNDS[state.roundIndex];
   const question = round?.questions[state.questionIndex];
   if (!round || !question) {
-    if (state.roundIndex + 1 < ROUNDS.length) {
-      state.roundIndex += 1;
-      state.questionIndex = 0;
-      state.screen = 'round-intro';
-    } else {
-      state.screen = 'origami-select';
-    }
-    persist();
-    render();
+    finishCurrentRound();
     return;
   }
 
+  state.roundEndTimes = state.roundEndTimes || {};
+  state.timedOutRounds = state.timedOutRounds || {};
+  const endTime = state.roundEndTimes[round.id] || Date.now() + ROUND_TIME_LIMIT_MS;
+  state.roundEndTimes[round.id] = endTime;
+  persist();
+
   const record = state.answers[question.id] ?? null;
+  const allAnswered = round.questions.every((q) => Boolean(state.answers[q.id]));
+  const hasPrev = state.questionIndex > 0;
+  const hasNext = state.questionIndex + 1 < round.questions.length;
+
   const dotsHtml = round.questions
     .map((q, i) => {
       const ans = state.answers[q.id];
       let cls = 'dot';
       if (ans) cls += ans.correct ? ' correct' : ' wrong';
-      else if (i === state.questionIndex) cls += ' current';
-      return `<span class="${cls}" aria-hidden="true"></span>`;
+      if (i === state.questionIndex) cls += ' current';
+      return `<button type="button" class="${cls}" data-jump-q="${i}" aria-label="Go to question ${i + 1}${ans ? ' (answered)' : ''}" ${i === state.questionIndex ? 'aria-current="step"' : ''}></button>`;
     })
     .join('');
 
@@ -426,13 +466,29 @@ function renderQuiz() {
         </div>
         ${question.explanation ? `<p>${escapeHtml(question.explanation)}</p>` : ''}
       </div>
-      <button type="button" id="next-btn" class="wii-btn wii-btn-primary">
-        <span>${getNextLabel()}</span>
-      </button>
     `;
   } else {
-    feedbackHtml = `<p class="single-try-note">Single try — once locked in, it counts!</p>`;
+    feedbackHtml = `<p class="single-try-note">Think it over — skip back &amp; forth anytime before the timer ends!</p>`;
   }
+
+  const nextBtnLabel = hasNext
+    ? 'Next →'
+    : allAnswered
+      ? state.roundIndex + 1 < ROUNDS.length
+        ? `Start ${ROUNDS[state.roundIndex + 1].shortLabel} →`
+        : 'Origami Finale →'
+      : 'Finish Round →';
+
+  const navHtml = `
+    <div class="quiz-nav-row">
+      <button type="button" id="prev-btn" class="wii-btn wii-btn-soft nav-btn" ${hasPrev ? '' : 'disabled'}>
+        <span>← Prev</span>
+      </button>
+      <button type="button" id="next-btn" class="wii-btn ${allAnswered && !hasNext ? 'wii-btn-success' : 'wii-btn-soft'} nav-btn">
+        <span>${nextBtnLabel}</span>
+      </button>
+    </div>
+  `;
 
   screenEl.innerHTML = `
     <div class="progress-dots" aria-label="Question progress">${dotsHtml}</div>
@@ -446,9 +502,49 @@ function renderQuiz() {
         ${visualHtml}
         ${interactionHtml}
         ${feedbackHtml}
+        ${navHtml}
       </div>
     </section>
   `;
+
+  screenEl.querySelectorAll('[data-jump-q]').forEach((dotBtn) => {
+    dotBtn.addEventListener('click', () => {
+      const targetIdx = Number(dotBtn.dataset.jumpQ);
+      if (targetIdx === state.questionIndex) return;
+      audio.tap();
+      state.questionIndex = targetIdx;
+      persist();
+      render();
+    });
+  });
+
+  document.getElementById('prev-btn')?.addEventListener('click', () => {
+    if (!hasPrev) return;
+    audio.tap();
+    state.questionIndex -= 1;
+    persist();
+    render();
+  });
+
+  document.getElementById('next-btn')?.addEventListener('click', () => {
+    audio.tap();
+    if (hasNext) {
+      state.questionIndex += 1;
+      persist();
+      render();
+    } else if (allAnswered) {
+      finishCurrentRound();
+    } else {
+      const nextOpen = getRoundFirstUnansweredIndex(round);
+      if (nextOpen !== -1 && nextOpen !== state.questionIndex) {
+        state.questionIndex = nextOpen;
+        persist();
+        render();
+      } else {
+        finishCurrentRound();
+      }
+    }
+  });
 
   if (!record) {
     if (question.type === 'choice') {
@@ -472,22 +568,36 @@ function renderQuiz() {
         const correct = isTextAnswerCorrect(val, question.acceptedAnswers);
         submitAnswer(question, val, correct, form.querySelector('button[type="submit"]'));
       });
-      setTimeout(() => input.focus(), 80);
     }
-  } else {
-    document.getElementById('next-btn')?.addEventListener('click', advanceQuiz);
   }
-}
 
-function getNextLabel() {
-  const round = ROUNDS[state.roundIndex];
-  if (state.questionIndex + 1 < round.questions.length) {
-    return 'Next Question →';
-  }
-  if (state.roundIndex + 1 < ROUNDS.length) {
-    return `Start ${ROUNDS[state.roundIndex + 1].shortLabel} →`;
-  }
-  return 'Go to Origami Finale →';
+  const timerEl = document.getElementById('round-timer');
+  stopTimer = startCountdown(
+    endTime,
+    (remainingMs, wholeSec) => {
+      if (!timerEl) return;
+      timerEl.textContent = `⏱ ${formatTime(remainingMs)}`;
+      const isUrgent = wholeSec <= 30 && wholeSec > 0;
+      timerEl.classList.toggle('urgent', isUrgent);
+      if (wholeSec <= 10 && wholeSec > 0) {
+        audio.tick();
+      }
+    },
+    () => {
+      if (!timerEl) return;
+      timerEl.textContent = '⏱ 0:00';
+      timerEl.classList.remove('urgent');
+      timerEl.classList.add('expired');
+      state.timedOutRounds[round.id] = true;
+      delete state.roundEndTimes[round.id];
+      persist();
+      audio.wrong();
+      screenEl.querySelectorAll('button, input').forEach((el) => {
+        el.disabled = true;
+      });
+      setTimeout(() => finishCurrentRound(), 900);
+    }
+  );
 }
 
 function submitAnswer(question, value, correct, sourceEl) {
@@ -506,22 +616,6 @@ function submitAnswer(question, value, correct, sourceEl) {
 
   render();
   if (correct) bumpScorePill();
-}
-
-function advanceQuiz() {
-  audio.tap();
-  const round = ROUNDS[state.roundIndex];
-  if (state.questionIndex + 1 < round.questions.length) {
-    state.questionIndex += 1;
-  } else if (state.roundIndex + 1 < ROUNDS.length) {
-    state.roundIndex += 1;
-    state.questionIndex = 0;
-    state.screen = 'round-intro';
-  } else {
-    state.screen = 'origami-select';
-  }
-  persist();
-  render();
 }
 
 function renderOrigamiSelect() {

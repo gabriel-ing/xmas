@@ -8,6 +8,8 @@ export function createInitialState() {
     questionIndex: 0,
     answers: {}, // { [questionId]: { value, correct, points } }
     quizScore: 0,
+    roundEndTimes: {}, // { [roundId]: endTimeMs }
+    timedOutRounds: {}, // { [roundId]: true }
     selectedOrigamiId: null,
     origamiResult: null, // { modelId, modelName, completed, expired, points, remainingMs }
     origamiEndTime: null,

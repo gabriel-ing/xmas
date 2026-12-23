@@ -1,3 +1,4 @@
+export const ROUND_TIME_LIMIT_MS = 5 * 60 * 1000; // 5 minutes per quiz round
 export const ORIGAMI_TIME_LIMIT_MS = 3 * 60 * 1000; // 3 minutes
 
 export const ROUNDS = [
@@ -7,7 +8,7 @@ export const ROUNDS = [
     title: 'Winter Riddles',
     icon: '❄️',
     intro:
-      'Four crisp Christmas riddles. You get one shot at each — trust your gut before locking it in!',
+      'Four crisp Christmas riddles. You have 5 minutes for the whole round and can jump back and forth — one locked guess each!',
     questions: [
       {
         id: 'r1',
@@ -77,7 +78,7 @@ export const ROUNDS = [
     title: 'North Pole Puzzles',
     icon: '🧩',
     intro:
-      'Four quick logic and word puzzles to warm up your hands before the timed origami finale. Single try each!',
+      'Four quick logic and word puzzles to warm up your hands. 5 minutes for the round — flip back and forth freely, single try each!',
     questions: [
       {
         id: 'p1',
