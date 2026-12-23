@@ -214,7 +214,7 @@ function renderTitle() {
         </div>
         <h1>Quazzaing<br />Christmas</h1>
         <p class="subtitle">
-          Three winter rounds made for playing together on your phones.
+          Three rounds, played solo.
         </p>
 
         <div class="round-preview-row" aria-label="Rounds overview">
@@ -226,7 +226,7 @@ function renderTitle() {
           <div class="mini-channel">
             <span class="mini-channel-icon">🧩</span>
             <span class="mini-channel-label">Puzzles</span>
-            <span class="mini-channel-sub">4 Qs · 5:00</span>
+            <span class="mini-channel-sub">4 Qs · 1:00</span>
           </div>
           <div class="mini-channel">
             <span class="mini-channel-icon">🎁</span>
