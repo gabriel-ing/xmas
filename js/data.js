@@ -93,16 +93,17 @@ export const ROUNDS = [
         type: 'choice',
         prompt: 'If both clues below are true, what is the value of one Gold Star?',
         visualSvg: `
-          <svg viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="Two blue baubles equal one gold star. One gold star plus one blue bauble equals 27.">
-            <g transform="translate(74,18)">
+          <svg viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="One blue bauble plus one blue bauble equals one gold star. One gold star plus one blue bauble equals 27.">
+            <g transform="translate(56,18)">
               <circle cx="20" cy="18" r="14" fill="#23aaf0" stroke="#ffffff" stroke-width="2.5"/>
               <circle cx="15" cy="13" r="4" fill="#9de5ff" opacity="0.9"/>
               <rect x="16" y="1" width="8" height="5" rx="1.5" fill="#f5b400"/>
-              <circle cx="58" cy="18" r="14" fill="#23aaf0" stroke="#ffffff" stroke-width="2.5"/>
-              <circle cx="53" cy="13" r="4" fill="#9de5ff" opacity="0.9"/>
-              <rect x="54" y="1" width="8" height="5" rx="1.5" fill="#f5b400"/>
-              <text x="106" y="25" font-size="22" font-weight="900" fill="#163357" text-anchor="middle">=</text>
-              <polygon points="154,2 159,13 171,14 162,22 164,34 154,28 144,34 146,22 137,14 149,13" fill="#f5b400" stroke="#ffffff" stroke-width="2"/>
+              <text x="50" y="25" font-size="22" font-weight="900" fill="#163357" text-anchor="middle">+</text>
+              <circle cx="80" cy="18" r="14" fill="#23aaf0" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="75" cy="13" r="4" fill="#9de5ff" opacity="0.9"/>
+              <rect x="76" y="1" width="8" height="5" rx="1.5" fill="#f5b400"/>
+              <text x="128" y="25" font-size="22" font-weight="900" fill="#163357" text-anchor="middle">=</text>
+              <polygon points="176,2 181,13 193,14 184,22 186,34 176,28 166,34 168,22 159,14 171,13" fill="#f5b400" stroke="#ffffff" stroke-width="2"/>
             </g>
             <line x1="20" y1="62" x2="300" y2="62" stroke="#bfdcf2" stroke-width="2" stroke-dasharray="5 5"/>
             <g transform="translate(66,70)">
