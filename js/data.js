@@ -125,7 +125,7 @@ export const ROUNDS = [
       {
         id: 'p4',
         type: 'text',
-        prompt: 'Unscramble these 9 letters to find a festive doorway tradition:',
+        prompt: 'Unscramble these 9 letters to find a festive tradition:',
         visualText: 'T  E  L  I  M  E  T  O  S',
         placeholder: 'Type the unscrambled word…',
         acceptedAnswers: ['mistletoe'],
