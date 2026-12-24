@@ -115,7 +115,7 @@ function renderHud() {
   hudEl.classList.toggle('hidden', !showHud);
   if (!showHud) return;
 
-  let badgeLabel = 'Quazzaing Christmas';
+  let badgeLabel = 'Quazzaing Christmas Challenge';
   if (state.screen === 'round-intro' || state.screen === 'quiz') {
     const r = ROUNDS[state.roundIndex];
     badgeLabel = r ? `${r.icon} ${r.shortLabel}` : 'Quiz';
@@ -198,7 +198,7 @@ function renderTitle() {
             <path d="M32 14L35.5 23L45 24L38 31L40 40L32 35" fill="#F5B400" opacity="0.5"/>
           </svg>
         </div>
-        <h1>Quazzaing<br />Christmas</h1>
+        <h1>Quazzaing<br />Christmas<br />Challenge</h1>
         <p class="subtitle">
           Three rounds, played solo.
         </p>
@@ -220,6 +220,10 @@ function renderTitle() {
             <span class="mini-channel-sub">3:00 timer</span>
           </div>
         </div>
+
+        <p class="single-try-note">
+          You’ll need a square piece of paper for Challenge 3.
+        </p>
 
         <div>
           <label class="field-label" for="player-name-input">Your name (optional)</label>
